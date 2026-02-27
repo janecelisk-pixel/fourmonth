@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>4 Meses 💕</title>
+<style>
+body{
+    margin:0;
+    font-family: 'Segoe UI', cursive;
+    background: linear-gradient(135deg,#ff9ecf,#ffc3e6,#ffd6f5);
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Pantalla de contraseña */
+#login{
+    text-align:center;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+    animation:fadeIn 2s ease-in-out;
+}
+
+input{
+    padding:10px;
+    border-radius:10px;
+    border:2px solid pink;
+    outline:none;
+    text-align:center;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#ff4da6;
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff1a8c;
+    transform:scale(1.1);
+}
+
+/* Carta */
+#carta{
+    display:none;
+    width:80%;
+    max-width:700px;
+    height:80vh;
+    overflow-y:auto;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,0,0,0.3);
+    animation:aparecer 2s ease-in-out forwards;
+}
+
+h1{
+    text-align:center;
+    color:#ff4da6;
+    animation:latido 1.5s infinite;
+}
+
+p{
+    font-size:18px;
+    line-height:1.6;
+    color:#444;
+}
+
+/* Animaciones */
+@keyframes fadeIn{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+@keyframes aparecer{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+/* Corazones flotando */
+.corazon{
+    position:absolute;
+    bottom:-10px;
+    font-size:20px;
+    animation:flotar 6s linear infinite;
+    color:#ff4da6;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(0) rotate(0deg); opacity:1;}
+    100%{transform:translateY(-100vh) rotate(360deg); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+    <h2>Ingresa la contraseña 💌</h2>
+    <input type="password" id="password" placeholder="Contraseña">
+    <br>
+    <button onclick="verificar()">Entrar</button>
+    <p id="error" style="color:red;"></p>
+</div>
+
+<div id="carta">
+    <h1>Holaaaaaa, 4 mesesote, amooor 💕</h1>
+    <p>
+    El tiempo se nos va volando. Aunque no pasemos momentos juntos tan seguido,
+    esas escapadas son tesoritos que guardo. Espero seguir viéndote más seguido,
+    como ayer, o irte a ver a tu casa. Me gusta estar contigo.
+    </p>
+    <p>
+    Si me pongo grosera es porque me quiero reír contigo. Me gusta verte sonreír,
+    tienes una sonrisa que enamora. Y estar estos cuatro meses hablando en secreto
+    ha sido muy lindo.
+    </p>
+    <p>
+    Los “te amo” y los “te extraño” son los que más sobran, pero nunca están de más.
+    Te adoro, mi Kenneth, mi niñito lindo. Me haces falta.
+    </p>
+    <p>
+    Cuídate mucho y esfuérzate estos días que no estás yendo a la escuela.
+    Recuerda: “Si me lo propongo, como dé lugar lo consigo”, porque eres capaz
+    de muchas cosas más.
+    </p>
+    <p>
+    Me has hecho la mujer más suertuda del mundo al tenerte como pareja,
+    porque como nosotros no hay dos, y como tú no hay nadie.
+    Eres único y especial para mí, hoy, mañana y lo que me quede de vida.
+    </p>
+    <p>
+    Has dejado una huella en mi vida y en mi corazón.
+    Eres el hombre que me regresó la confianza y las ganas de amar.
+    Derramé lágrimas por ti, de amor y de tristeza,
+    necesarias para darme cuenta de que me enamoré de la persona indicada.
+    </p>
+    <p>
+    PASE LO QUE PASE Y SI LA DISTANCIA Y EL TIEMPO SE INTERPONE
+    SIEMPRE TE VOY A BUSCAR.
+    </p>
+    <p>
+    Te extraño, te necesito, te quiero abrazar y nunca soltarte.
+    Eres el niño de mis ojos.
+    </p>
+    <p style="text-align:right; font-weight:bold;">
+    Con amor, Janeth 💌
+    </p>
+</div>
+
+<script>
+function verificar(){
+    var pass = document.getElementById("password").value;
+    if(pass === "PENIBOLAS"){
+        document.getElementById("login").style.display="none";
+        document.getElementById("carta").style.display="block";
+        corazones();
+    }else{
+        document.getElementById("error").innerText="Contraseña incorrecta 💔";
+    }
+}
+
+function corazones(){
+    setInterval(function(){
+        var heart = document.createElement("div");
+        heart.className="corazon";
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*20+15)+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>{heart.remove();},6000);
+    },500);
+}
+</script>
+
+</body>
+</html>
